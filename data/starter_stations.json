@@ -1,0 +1,182 @@
+[
+  {
+    "name": "SomaFM Groove Salad",
+    "url": "https://ice1.somafm.com/groovesalad-128-mp3",
+    "country": "United States",
+    "tags": "ambient,downtempo,chillout",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://somafm.com/groovesalad/"
+  },
+  {
+    "name": "SomaFM Drone Zone",
+    "url": "https://ice1.somafm.com/dronezone-128-mp3",
+    "country": "United States",
+    "tags": "ambient,space",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://somafm.com/dronezone/"
+  },
+  {
+    "name": "SomaFM Lush",
+    "url": "https://ice1.somafm.com/lush-128-mp3",
+    "country": "United States",
+    "tags": "ambient,vocal,chill",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://somafm.com/lush/"
+  },
+  {
+    "name": "SomaFM Beat Blender",
+    "url": "https://ice1.somafm.com/beatblender-128-mp3",
+    "country": "United States",
+    "tags": "deep house,electronic",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://somafm.com/beatblender/"
+  },
+  {
+    "name": "SomaFM Deep Space One",
+    "url": "https://ice1.somafm.com/deepspaceone-128-mp3",
+    "country": "United States",
+    "tags": "ambient,space",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://somafm.com/deepspaceone/"
+  },
+  {
+    "name": "SomaFM DEF CON Radio",
+    "url": "https://ice1.somafm.com/defcon-128-mp3",
+    "country": "United States",
+    "tags": "electronic,techno",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://somafm.com/defcon/"
+  },
+  {
+    "name": "Radio Paradise Main Mix",
+    "url": "https://stream.radioparadise.com/mp3-192",
+    "country": "United States",
+    "tags": "eclectic,rock,world",
+    "codec": "MP3",
+    "bitrate": 192,
+    "homepage": "https://radioparadise.com/"
+  },
+  {
+    "name": "Radio Paradise Mellow Mix",
+    "url": "https://stream.radioparadise.com/mellow-192",
+    "country": "United States",
+    "tags": "eclectic,chill",
+    "codec": "MP3",
+    "bitrate": 192,
+    "homepage": "https://radioparadise.com/"
+  },
+  {
+    "name": "Radio Paradise Rock Mix",
+    "url": "https://stream.radioparadise.com/rock-192",
+    "country": "United States",
+    "tags": "rock,eclectic",
+    "codec": "MP3",
+    "bitrate": 192,
+    "homepage": "https://radioparadise.com/"
+  },
+  {
+    "name": "FIP",
+    "url": "https://icecast.radiofrance.fr/fip-midfi.mp3",
+    "country": "France",
+    "tags": "eclectic,jazz,world",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.radiofrance.fr/fip"
+  },
+  {
+    "name": "FIP Jazz",
+    "url": "https://icecast.radiofrance.fr/fipjazz-midfi.mp3",
+    "country": "France",
+    "tags": "jazz",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.radiofrance.fr/fip/radio-jazz"
+  },
+  {
+    "name": "FIP Groove",
+    "url": "https://icecast.radiofrance.fr/fipgroove-midfi.mp3",
+    "country": "France",
+    "tags": "funk,soul,groove",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.radiofrance.fr/fip/radio-groove"
+  },
+  {
+    "name": "Radio Swiss Jazz",
+    "url": "https://stream.srg-ssr.ch/m/rsj/mp3_128",
+    "country": "Switzerland",
+    "tags": "jazz",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.radioswissjazz.ch/"
+  },
+  {
+    "name": "Radio Swiss Classic",
+    "url": "https://stream.srg-ssr.ch/m/rsc_de/mp3_128",
+    "country": "Switzerland",
+    "tags": "classical",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.radioswissclassic.ch/"
+  },
+  {
+    "name": "Radio Swiss Pop",
+    "url": "https://stream.srg-ssr.ch/m/rsp/mp3_128",
+    "country": "Switzerland",
+    "tags": "pop",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.radioswisspop.ch/"
+  },
+  {
+    "name": "KEXP",
+    "url": "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+    "country": "United States",
+    "tags": "indie,alternative",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://kexp.org/"
+  },
+  {
+    "name": "NTS Radio 1",
+    "url": "https://stream-relay-geo.ntslive.net/stream",
+    "country": "United Kingdom",
+    "tags": "eclectic,electronic",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.nts.live/"
+  },
+  {
+    "name": "WFMU",
+    "url": "https://stream0.wfmu.org/freeform-128k",
+    "country": "United States",
+    "tags": "freeform,eclectic",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://wfmu.org/"
+  },
+  {
+    "name": "Deutschlandfunk",
+    "url": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3",
+    "country": "Germany",
+    "tags": "news,talk",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.deutschlandfunk.de/"
+  },
+  {
+    "name": "France Inter",
+    "url": "https://icecast.radiofrance.fr/franceinter-midfi.mp3",
+    "country": "France",
+    "tags": "news,talk",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.radiofrance.fr/franceinter"
+  }
+]

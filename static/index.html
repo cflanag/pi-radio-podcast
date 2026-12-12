@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Headless Raspberry Pi web radio and podcast player, controlled from a tablet.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pi Radio">
+  <title>Pi Radio + Podcasts</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Pi Radio home">
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        <span class="brand-text">Pi Radio <span>+ Podcasts</span></span>
+      </a>
+      <div class="top-actions">
+        <div id="conn" class="conn" title="Player status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="conn-label">Connecting…</span>
+        </div>
+        <button id="settings-btn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab is-active" type="button" data-tab="radio">Radio</button>
+      <button class="tab" type="button" data-tab="podcasts">Podcasts</button>
+      <button class="tab" type="button" data-tab="favorites">Favorites <span id="fav-count" class="pill">0</span></button>
+    </nav>
+
+    <main class="main">
+      <section id="view-radio" class="view is-active" aria-labelledby="radio-heading">
+        <form id="radio-search" class="searchbar" autocomplete="off">
+          <input id="radio-q" type="search" inputmode="search" placeholder="Search 50,000+ radio stations…" aria-label="Search radio stations">
+          <button class="btn primary" type="submit">Search</button>
+        </form>
+
+        <details class="adder">
+          <summary>Add a stream by URL</summary>
+          <form id="radio-add" class="adder-form">
+            <input id="radio-add-name" placeholder="Station name" autocomplete="off" aria-label="Station name">
+            <input id="radio-add-url" placeholder="https://example.com/stream.mp3" inputmode="url" autocomplete="off" aria-label="Stream URL">
+            <button class="btn" type="submit">Add &amp; play</button>
+          </form>
+        </details>
+
+        <div class="section-head">
+          <h2 id="radio-heading">Popular right now</h2>
+          <span id="radio-note" class="muted">Top stations from radio-browser.info</span>
+        </div>
+        <div id="radio-results" class="cards" aria-live="polite"></div>
+      </section>
+
+      <section id="view-podcasts" class="view" aria-labelledby="podcast-heading">
+        <form id="podcast-search" class="searchbar" autocomplete="off">
+          <input id="podcast-q" type="search" inputmode="search" placeholder="Search podcasts by name…" aria-label="Search podcasts">
+          <button class="btn primary" type="submit">Search</button>
+        </form>
+
+        <details class="adder">
+          <summary>Add a podcast RSS feed</summary>
+          <form id="podcast-add" class="adder-form">
+            <input id="podcast-add-url" placeholder="https://example.com/feed.xml" inputmode="url" autocomplete="off" aria-label="Podcast RSS feed URL">
+            <button class="btn" type="submit">Add podcast</button>
+          </form>
+        </details>
+
+        <div id="podcast-detail" class="detail" hidden></div>
+
+        <div id="podcast-search-block">
+          <div class="section-head">
+            <h2 id="podcast-heading">Find a show</h2>
+            <span id="podcast-note" class="muted">Search the iTunes podcast directory</span>
+          </div>
+          <div id="podcast-results" class="cards" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="view-favorites" class="view" aria-labelledby="fav-heading">
+        <div class="section-head">
+          <h2 id="fav-heading">Favorite stations</h2>
+          <span id="station-fav-note" class="muted"></span>
+        </div>
+        <div id="favorite-stations" class="cards"></div>
+
+        <div class="section-head">
+          <h2>Favorite podcasts</h2>
+          <span id="podcast-fav-note" class="muted"></span>
+        </div>
+        <div id="favorite-podcasts" class="cards"></div>
+      </section>
+    </main>
+
+    <footer class="player" aria-label="Player">
+      <div class="now">
+        <div id="now-art" class="now-art" aria-hidden="true"><span id="now-letter">◉</span></div>
+        <div class="now-meta">
+          <div id="now-title" class="now-title">Nothing playing</div>
+          <div id="now-sub" class="now-sub">Pick a station or podcast</div>
+          <div id="now-icy" class="now-icy" hidden></div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button id="btn-prev" class="icon-btn" type="button" title="Previous" aria-label="Previous" disabled>⏮</button>
+        <button id="btn-playpause" class="play-btn" type="button" title="Play / pause" aria-label="Play or pause"><span id="pp-icon">▶</span></button>
+        <button id="btn-stop" class="icon-btn" type="button" title="Stop" aria-label="Stop">■</button>
+        <button id="btn-next" class="icon-btn" type="button" title="Next" aria-label="Next" disabled>⏭</button>
+      </div>
+
+      <div class="seek-wrap" id="seek-wrap" hidden>
+        <span id="time-pos" class="time">0:00</span>
+        <input id="seek" class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek in episode">
+        <span id="time-dur" class="time">0:00</span>
+      </div>
+
+      <div class="player-right">
+        <label id="speed-wrap" class="speed-wrap" hidden>
+          <span>Speed</span>
+          <select id="speed">
+            <option value="0.8">0.8×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.2">1.2×</option>
+            <option value="1.5">1.5×</option>
+            <option value="1.8">1.8×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <div class="vol-wrap">
+          <span class="vol-icon" aria-hidden="true">🔊</span>
+          <input id="volume" class="volume" type="range" min="0" max="100" value="50" aria-label="Volume">
+          <span id="vol-label" class="time">50</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Settings</h2>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close settings">✕</button>
+      </div>
+
+      <section class="modal-section">
+        <h3>Library</h3>
+        <p class="muted">Restore the curated starter stations if you removed some of them.</p>
+        <button id="restore-starters" class="btn" type="button">Restore starter stations</button>
+      </section>
+
+      <section id="power-section" class="modal-section" hidden>
+        <h3>Raspberry Pi</h3>
+        <p class="muted">Shut down or reboot the Pi. Wait until the green LED stops flashing before removing power.</p>
+        <div class="power-row">
+          <button id="reboot-btn" class="btn" type="button">Reboot</button>
+          <button id="shutdown-btn" class="btn danger" type="button">Shut down</button>
+        </div>
+      </section>
+
+      <section class="modal-section">
+        <h3>About</h3>
+        <p id="about-text" class="muted">Pi Radio + Podcasts</p>
+        <p class="muted small">Radio directory by radio-browser.info · Podcast search by iTunes · Playback by mpv.</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

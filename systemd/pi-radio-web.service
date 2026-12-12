@@ -1,0 +1,21 @@
+[Unit]
+Description=Pi Radio Podcast - web interface
+After=network-online.target pi-radio-player.service
+Wants=network-online.target pi-radio-player.service
+
+[Service]
+Type=simple
+User=@USER@
+SupplementaryGroups=audio
+WorkingDirectory=@PROJECT_DIR@
+Environment=PYTHONUNBUFFERED=1
+Environment=PRP_ALLOW_POWER=1
+EnvironmentFile=-/etc/pi-radio-podcast.env
+ExecStart=@PROJECT_DIR@/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8080
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,50 @@
+[
+  {
+    "feed_url": "https://feeds.npr.org/510318/podcast.xml",
+    "title": "Up First from NPR",
+    "author": "NPR",
+    "image": ""
+  },
+  {
+    "feed_url": "https://feeds.npr.org/510289/podcast.xml",
+    "title": "Planet Money",
+    "author": "NPR",
+    "image": ""
+  },
+  {
+    "feed_url": "https://feeds.simplecast.com/54nAGcIl",
+    "title": "The Daily",
+    "author": "The New York Times",
+    "image": ""
+  },
+  {
+    "feed_url": "https://feeds.simplecast.com/BqbsxVfO",
+    "title": "99% Invisible",
+    "author": "Roman Mars",
+    "image": ""
+  },
+  {
+    "feed_url": "https://feeds.simplecast.com/Y8lFbOT4",
+    "title": "Freakonomics Radio",
+    "author": "Freakonomics Radio Network",
+    "image": ""
+  },
+  {
+    "feed_url": "https://feeds.simplecast.com/l2i9YnTd",
+    "title": "Hard Fork",
+    "author": "The New York Times",
+    "image": ""
+  },
+  {
+    "feed_url": "https://feeds.megaphone.fm/darknetdiaries",
+    "title": "Darknet Diaries",
+    "author": "Jack Rhysider",
+    "image": ""
+  },
+  {
+    "feed_url": "https://feed.syntax.fm/rss",
+    "title": "Syntax - Tasty Web Development Treats",
+    "author": "Wes Bos & Scott Tolinski",
+    "image": ""
+  }
+]

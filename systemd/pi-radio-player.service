@@ -1,0 +1,24 @@
+[Unit]
+Description=Pi Radio Podcast - mpv audio player
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+SupplementaryGroups=audio
+RuntimeDirectory=pi-radio-podcast
+RuntimeDirectoryMode=0750
+Environment=MPV_HOME=@PROJECT_DIR@/.mpv
+ExecStart=/usr/bin/mpv --idle=yes --no-video --no-terminal --msg-level=all=warn \
+  --input-ipc-server=/run/pi-radio-podcast/mpv.sock \
+  --ao=alsa --audio-device=alsa/default \
+  --cache=yes --cache-secs=10 \
+  --demuxer-max-bytes=32MiB --demuxer-max-back-bytes=8MiB
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
