@@ -108,7 +108,7 @@ speaker-test -t sine -f 440 -c 2 -l 1
 ```
 
 ### 3. Get the project and install
-
+!!!!!! had to sudo with git clone
 ```bash
 sudo apt-get update
 sudo apt-get install -y git
