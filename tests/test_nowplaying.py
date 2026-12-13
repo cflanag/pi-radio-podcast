@@ -102,6 +102,27 @@ def test_parse_walm_state_rejects_empty_payloads():
 
 
 @pytest.mark.asyncio
+async def test_first_refresh_runs_on_a_fresh_boot():
+    """The first lookup must not wait for the monotonic clock to reach refresh."""
+    service = NowPlayingService("test-agent", refresh=3600, clock=lambda: 5.0)
+    calls = []
+
+    async def fake_refresh(kind, key):
+        calls.append((kind, key))
+        service._cache[f"{kind}:{key}"] = {"title": "Song", "image": None}
+
+    service._refresh = fake_refresh
+    try:
+        url = "https://wwoz.streamguys1.com/wwoz-hi.mp3"
+        assert service.get(url) is None
+        await service._tasks["wwoz:wwoz"]
+        assert calls == [("wwoz", "wwoz")]
+        assert service.get(url) == {"title": "Song", "image": None}
+    finally:
+        await service.close()
+
+
+@pytest.mark.asyncio
 async def test_wwoz_refreshes_in_background():
     with respx.mock(assert_all_called=False) as router:
         route = router.get(WWOZ_PLAYLISTS).mock(

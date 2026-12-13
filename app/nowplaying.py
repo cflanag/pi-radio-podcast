@@ -20,6 +20,7 @@ import contextlib
 import logging
 import re
 import time
+from collections.abc import Callable
 from typing import Any
 from urllib.parse import quote, urljoin, urlsplit
 
@@ -144,8 +145,10 @@ class NowPlayingService:
         user_agent: str,
         refresh: float = NOW_PLAYING_REFRESH,
         timeout: float = 10.0,
+        clock: Callable[[], float] = time.monotonic,
     ):
         self.refresh = refresh
+        self._clock = clock
         self._client = httpx.AsyncClient(
             timeout=timeout,
             follow_redirects=True,
@@ -163,8 +166,9 @@ class NowPlayingService:
             return None
         kind, key = target
         cache_key = f"{kind}:{key}"
-        now = time.monotonic()
-        if now - self._attempted.get(cache_key, 0.0) >= self.refresh:
+        now = self._clock()
+        attempted = self._attempted.get(cache_key)
+        if attempted is None or now - attempted >= self.refresh:
             task = self._tasks.get(cache_key)
             if task is None or task.done():
                 self._attempted[cache_key] = now
