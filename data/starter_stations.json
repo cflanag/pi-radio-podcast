@@ -1,5 +1,14 @@
 [
   {
+    "name": "WWOZ New Orleans",
+    "url": "https://wwoz.streamguys1.com/wwoz-hi.mp3",
+    "country": "United States",
+    "tags": "jazz,blues,community",
+    "codec": "MP3",
+    "bitrate": 128,
+    "homepage": "https://www.wwoz.org/"
+  },
+  {
     "name": "SomaFM Groove Salad",
     "url": "https://ice1.somafm.com/groovesalad-128-mp3",
     "country": "United States",

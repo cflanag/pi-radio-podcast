@@ -676,6 +676,7 @@ body.is-playing .brand-mark {
 }
 
 .now-art {
+  position: relative;
   width: 58px;
   height: 58px;
   flex: none;
@@ -689,8 +690,26 @@ body.is-playing .brand-mark {
   background-size: cover;
 }
 
+.now-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
 .now-art.has-art {
   border-color: rgba(244, 185, 66, 0.35);
+}
+
+.now-art.has-art .now-img {
+  opacity: 1;
+}
+
+.now-art.has-art .now-letter {
+  opacity: 0;
 }
 
 .now-letter {

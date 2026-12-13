@@ -14,8 +14,10 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import __version__, models
+from .artwork import ArtworkService
 from .config import Settings, load_settings
 from .db import Database
+from .nowplaying import NowPlayingService
 from .player import MpvClient, MpvError, PlaybackError, Player
 from .podcasts import PodcastError, PodcastService
 from .radio import RadioBrowser, RadioError
@@ -95,6 +97,8 @@ async def lifespan(app: FastAPI):
     radio = RadioBrowser(settings.radio_api_hosts, settings.user_agent)
     podcasts = PodcastService(db, settings.user_agent)
     volume = VolumeManager(settings.alsa_device, settings.alsa_control)
+    artwork = ArtworkService(db, settings.user_agent, enabled=settings.album_art)
+    nowplaying = NowPlayingService(settings.user_agent)
 
     app.state.settings = settings
     app.state.db = db
@@ -102,8 +106,11 @@ async def lifespan(app: FastAPI):
     app.state.radio = radio
     app.state.podcasts = podcasts
     app.state.volume = volume
+    app.state.artwork = artwork
+    app.state.nowplaying = nowplaying
 
     seed_starters(db, settings)
+    artwork.start()
     progress_task = asyncio.create_task(_progress_loop(app), name="progress")
 
     try:
@@ -114,6 +121,8 @@ async def lifespan(app: FastAPI):
             await progress_task
         await radio.close()
         await podcasts.close()
+        await nowplaying.close()
+        await artwork.close()
         await player.close()
         db.close()
 
@@ -171,6 +180,16 @@ async def status(request: Request) -> dict:
     state["podcast_speed"] = request.app.state.db.get_float_setting(
         "podcast_speed", 1.0
     )
+
+    now_playing = state.get("icy_title")
+    cover_art = None
+    if state.get("kind") == "station" and state.get("state") != "idle":
+        station_title = request.app.state.nowplaying.get(state.get("url") or "")
+        if station_title:
+            now_playing = station_title
+        cover_art = request.app.state.artwork.get_cover(now_playing)
+    state["now_playing"] = now_playing
+    state["cover_art"] = cover_art
     return state
 
 

@@ -81,3 +81,18 @@ def test_feed_cache_ttl(tmp_path):
         assert db.get_cached_feed("https://example.com/feed", 0) is None
     finally:
         db.close()
+
+
+def test_artwork_cache(tmp_path):
+    db = Database(tmp_path / "test.db")
+    try:
+        assert db.get_artwork("artist - song") is None
+        db.set_artwork("artist - song", "https://example.com/cover.jpg")
+        row = db.get_artwork("artist - song")
+        assert row["image"] == "https://example.com/cover.jpg"
+        db.set_artwork("artist - song", "https://example.com/new.jpg")
+        assert db.get_artwork("artist - song")["image"] == "https://example.com/new.jpg"
+        db.set_artwork("missing - song", "")
+        assert db.get_artwork("missing - song")["image"] == ""
+    finally:
+        db.close()

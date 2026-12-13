@@ -55,6 +55,12 @@ CREATE TABLE IF NOT EXISTS feed_cache (
     payload    TEXT NOT NULL,
     fetched_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS artwork_cache (
+    query      TEXT PRIMARY KEY,
+    image      TEXT NOT NULL DEFAULT '',
+    fetched_at TEXT NOT NULL
+);
 """
 
 
@@ -329,5 +335,25 @@ class Database:
                 "ON CONFLICT(feed_url) DO UPDATE SET "
                 "  payload = excluded.payload, fetched_at = excluded.fetched_at",
                 (feed_url, json.dumps(payload), _now()),
+            )
+            self._conn.commit()
+
+    # ------------------------------------------------------------------ artwork
+    def get_artwork(self, query: str) -> dict | None:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT query, image, fetched_at FROM artwork_cache WHERE query = ?",
+                (query,),
+            ).fetchone()
+        return dict(row) if row else None
+
+    def set_artwork(self, query: str, image: str) -> None:
+        with self._lock:
+            self._conn.execute(
+                "INSERT INTO artwork_cache(query, image, fetched_at) "
+                "VALUES (?, ?, ?) "
+                "ON CONFLICT(query) DO UPDATE SET "
+                "  image = excluded.image, fetched_at = excluded.fetched_at",
+                (query, image or "", _now()),
             )
             self._conn.commit()

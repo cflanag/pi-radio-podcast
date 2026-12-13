@@ -17,8 +17,8 @@ library.
 - **Podcasts** searched through the iTunes directory, played from their RSS
   feeds, with per-episode resume and adjustable playback speed.
 - **Favorites** for stations and shows, stored in SQLite on the Pi.
-- **Now playing** with live ICY track titles, transport controls and a seek bar
-  for podcasts.
+- **Now playing** with live ICY track titles, album art for the current radio
+  song, transport controls and a seek bar for podcasts.
 - **Volume** through the DAC's ALSA mixer.
 - **Safe shutdown / reboot** buttons, guarded by a polkit rule so the web app
   itself stays unprivileged.
@@ -148,13 +148,21 @@ That is expected; the shortcut still opens full-screen.
   an episode to play. Speed is remembered for all podcasts.
 - **Favorites** — your saved stations and shows.
 - **Player bar** — play/pause, previous/next within the list you started,
-  stop, podcast seek bar, volume, and speed.
+  stop, podcast seek bar, volume, and speed. For radio, the artwork area shows
+  the current song's cover when one can be found, and falls back to the station
+  logo otherwise.
 - **Settings** — restore starter stations, reboot or shut down the Pi.
 
 Podcast progress is saved every 10 seconds and whenever you pause, stop or
 switch. Starting an episode again resumes where you left off (positions under
 5 seconds and the last 10 seconds are ignored). Each episode URL tracks its own
 position.
+
+For radio, the player bar looks up the current song's cover art when the
+station sends an ICY title. Results are cached on the Pi, so each song is looked
+up once. If no cover is found, the station logo (or its initials) stays in
+place. WWOZ does not put song data in its stream, so the app reads WWOZ's public
+playlist feed instead. Set `PRP_ALBUM_ART=0` to disable lookups entirely.
 
 You can also add a stream or RSS feed directly:
 
@@ -179,6 +187,7 @@ sudo systemctl restart pi-radio-web
 | `PRP_ALSA_CONTROL` | auto-detect | Mixer control name, e.g. `Digital` |
 | `PRP_SEED_STARTERS` | `1` | Seed the curated lists on first start |
 | `PRP_ALLOW_POWER` | `0` (`1` in the unit) | Enable shutdown/reboot endpoints |
+| `PRP_ALBUM_ART` | `1` | Look up radio album art on the iTunes Search API |
 | `PRP_RADIO_API` | built-in mirrors | Single radio-browser.info base URL |
 | `PRP_USER_AGENT` | project UA | User agent for directory/feed requests |
 | `PRP_DEBUG` | `0` | Debug logging and `/api/docs` |
@@ -203,9 +212,11 @@ tablet browser ──HTTP──> FastAPI (uvicorn)
   output as the service user.
 - `pi-radio-web.service` runs the FastAPI app, owns the SQLite database, and
   talks to mpv over the socket. It does not run as root.
-- The front end is plain HTML/CSS/JavaScript with no bundler and no external
-  requests, so it works on the LAN even when the internet radio directory is
-  unreachable (favorites still play).
+- The front end is plain HTML/CSS/JavaScript with no bundler. It loads no
+  external scripts or styles, so the controls work on the LAN even when the
+  internet radio directory is unreachable (favorites still play). Album covers
+  are the only optional external images, fetched from Apple's CDN when
+  available.
 
 ### API sketch
 
@@ -328,8 +339,9 @@ tests/          pytest suite (fake mpv, respx HTTP mocks)
 
 - Station data: [radio-browser.info](https://www.radio-browser.info/), a
   volunteer-run community directory.
-- Podcast search: the [iTunes Search API](https://performance-partners.apple.com/search-api);
-  feeds are parsed locally with [feedparser](https://feedparser.readthedocs.io/).
+- Podcast search and radio album art: the
+  [iTunes Search API](https://performance-partners.apple.com/search-api); feeds
+  are parsed locally with [feedparser](https://feedparser.readthedocs.io/).
 - Playback: [mpv](https://mpv.io/), driven over its JSON IPC interface.
 - Web: [FastAPI](https://fastapi.tiangolo.com/) and
   [uvicorn](https://www.uvicorn.org/).

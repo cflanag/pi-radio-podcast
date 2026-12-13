@@ -82,6 +82,8 @@ const state = {
   volumeDragging: false,
   volumeTouchedAt: 0,
   settings: null,
+  nowArtKey: "",
+  nowArtToken: 0,
 };
 
 const els = {
@@ -127,6 +129,7 @@ const els = {
   volLabel: $("#vol-label"),
   nowArt: $("#now-art"),
   nowLetter: $("#now-letter"),
+  nowImg: $("#now-img"),
   nowTitle: $("#now-title"),
   nowSub: $("#now-sub"),
   nowIcy: $("#now-icy"),
@@ -581,15 +584,50 @@ function closeDetail() {
 }
 
 /* -------------------------------------------------------------------- status */
-function setNowArt(image, title) {
+function setNowArt(cover, fallback, title) {
   els.nowLetter.textContent = title ? initials(title) : "◉";
-  if (image) {
-    els.nowArt.classList.add("has-art");
-    els.nowArt.style.backgroundImage = `url("${String(image).replace(/"/g, "%22")}")`;
-  } else {
-    els.nowArt.classList.remove("has-art");
-    els.nowArt.style.backgroundImage = "";
+
+  const candidates = [];
+  for (const candidate of [cover, fallback]) {
+    if (candidate && !candidates.includes(candidate)) candidates.push(candidate);
   }
+  const key = candidates.join("\n");
+  if (key === state.nowArtKey) return;
+  state.nowArtKey = key;
+  const token = ++state.nowArtToken;
+
+  const clear = () => {
+    els.nowArt.classList.remove("has-art");
+    els.nowImg.hidden = true;
+    els.nowImg.onload = null;
+    els.nowImg.onerror = null;
+    els.nowImg.removeAttribute("src");
+  };
+
+  clear();
+  if (!candidates.length) return;
+
+  const tryCandidate = (index) => {
+    if (token !== state.nowArtToken) return;
+    if (index >= candidates.length) {
+      clear();
+      return;
+    }
+    const img = els.nowImg;
+    img.onload = () => {
+      if (token !== state.nowArtToken) return;
+      els.nowArt.classList.add("has-art");
+      img.hidden = false;
+    };
+    img.onerror = () => {
+      if (token !== state.nowArtToken) return;
+      img.hidden = true;
+      tryCandidate(index + 1);
+    };
+    img.src = candidates[index];
+    if (img.complete && img.naturalWidth > 0) img.onload();
+  };
+  tryCandidate(0);
 }
 
 function renderOffline() {
@@ -619,11 +657,12 @@ function renderStatus(status) {
   const title =
     status.title || (status.state === "idle" ? "Nothing playing" : "Loading…");
   const subtitle = status.subtitle || (status.kind ? "" : "Pick a station or podcast");
+  const nowPlaying = status.now_playing || status.icy_title;
   els.nowTitle.textContent = title;
   els.nowSub.textContent = subtitle;
-  els.nowIcy.hidden = !status.icy_title || status.icy_title === title;
-  els.nowIcy.textContent = status.icy_title || "";
-  setNowArt(status.image, status.title || "");
+  els.nowIcy.hidden = !nowPlaying || nowPlaying === title;
+  els.nowIcy.textContent = nowPlaying || "";
+  setNowArt(status.cover_art, status.image, status.title || "");
 
   els.ppIcon.textContent = playing ? ICON_PAUSE : ICON_PLAY;
 

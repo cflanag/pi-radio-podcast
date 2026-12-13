@@ -24,7 +24,7 @@ DEFAULT_RADIO_HOSTS = (
 )
 
 DEFAULT_USER_AGENT = (
-    "pi-radio-podcast/1.0 (+https://github.com/cflanag/pi-radio-podcast)"
+    "pi-radio-podcast/1.1 (+https://github.com/cflanag/pi-radio-podcast)"
 )
 
 
@@ -47,6 +47,7 @@ class Settings:
     user_agent: str
     seed_starters: bool
     allow_power: bool
+    album_art: bool
     debug: bool
 
     @property
@@ -87,5 +88,6 @@ def load_settings() -> Settings:
         or DEFAULT_USER_AGENT,
         seed_starters=_env_bool("PRP_SEED_STARTERS", True),
         allow_power=_env_bool("PRP_ALLOW_POWER", False),
+        album_art=_env_bool("PRP_ALBUM_ART", True),
         debug=_env_bool("PRP_DEBUG", False),
     )
