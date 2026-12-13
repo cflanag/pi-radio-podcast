@@ -24,7 +24,7 @@ DEFAULT_RADIO_HOSTS = (
 )
 
 DEFAULT_USER_AGENT = (
-    "pi-radio-podcast/1.1 (+https://github.com/cflanag/pi-radio-podcast)"
+    "pi-radio-podcast/1.2 (+https://github.com/cflanag/pi-radio-podcast)"
 )
 
 

@@ -184,10 +184,13 @@ async def status(request: Request) -> dict:
     now_playing = state.get("icy_title")
     cover_art = None
     if state.get("kind") == "station" and state.get("state") != "idle":
-        station_title = request.app.state.nowplaying.get(state.get("url") or "")
-        if station_title:
-            now_playing = station_title
-        cover_art = request.app.state.artwork.get_cover(now_playing)
+        info = request.app.state.nowplaying.get(state.get("url") or "")
+        if info:
+            if info.get("title"):
+                now_playing = info["title"]
+            cover_art = info.get("image") or None
+        if not cover_art:
+            cover_art = request.app.state.artwork.get_cover(now_playing)
     state["now_playing"] = now_playing
     state["cover_art"] = cover_art
     return state

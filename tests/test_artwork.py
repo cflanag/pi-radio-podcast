@@ -41,6 +41,27 @@ def test_normalize_track_cleans_icy_titles():
     assert normalize_track(None) == ""
 
 
+def test_normalize_track_handles_walm_stream_titles():
+    assert normalize_track(
+        "Revive Us Again by Joslin Grove Choral Society | WALM2 - walmradio.com"
+    ) == "Joslin Grove Choral Society - Revive Us Again"
+    assert normalize_track(
+        "You've Always Been (Acoustic) by Unspoken - walmradio.com"
+    ) == "Unspoken - You've Always Been (Acoustic)"
+    assert normalize_track(
+        "China Doll by Leroy Anderson - Classic Vinyl on walmradio.com"
+    ) == "Leroy Anderson - China Doll"
+    assert normalize_track(
+        "Andy Kirk - THE LADY WHO SWINGS THE BAND | OTR on walmradio.com"
+    ) == "Andy Kirk - THE LADY WHO SWINGS THE BAND"
+
+
+def test_normalize_track_unwraps_streamtitle_and_keeps_hyphenated_titles():
+    assert normalize_track("StreamTitle='Artist - Song';") == "Artist - Song"
+    assert normalize_track("Stand by Me - Ben E. King") == "Stand by Me - Ben E. King"
+    assert normalize_track("Artist - Song - walmradio.com") == "Artist - Song"
+
+
 def test_upscale_artwork():
     url = "https://example.com/cover/100x100bb.jpg"
     assert upscale_artwork(url) == "https://example.com/cover/600x600bb.jpg"

@@ -34,6 +34,19 @@ _WS_RE = re.compile(r"\s+")
 _TIME_RE = re.compile(r"\s*[\[(]\d{1,2}:\d{2}(?::\d{2})?[\])]\s*$")
 _TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
 _ART_SIZE_RE = re.compile(r"/\d+x\d+bb\.(jpg|jpeg|png)$", re.IGNORECASE)
+_STREAMTITLE_RE = re.compile(
+    r"""^\s*StreamTitle\s*=\s*(['"])(.*)\1\s*;?\s*$""",
+    re.IGNORECASE | re.DOTALL,
+)
+# WALM appends its station name to every ICY title, for example
+# "Song by Artist | WALM2 - walmradio.com" or "Song by Artist - Classic Vinyl
+# on walmradio.com".  Strip that tail before searching.
+_WALM_SUFFIX_RE = re.compile(
+    r"\s+(?:\||-)\s+"
+    r"(?:(?:WALM\s*\d*|OTR|Classic Vinyl|Christmas|Jazz)\b[^-|]*?)?"
+    r"\s*(?:-\s*)?(?:on\s+)?walmradio\.com\s*$",
+    re.IGNORECASE,
+)
 
 
 class ArtworkError(RuntimeError):
@@ -46,10 +59,29 @@ def normalize_track(value: Any) -> str:
     text = re.sub(r"[\x00-\x1f\x7f]", " ", text)
     text = text.replace("\u2013", " - ").replace("\u2014", " - ")
     text = _WS_RE.sub(" ", text).strip()
+    stream_title = _STREAMTITLE_RE.match(text)
+    if stream_title:
+        text = stream_title.group(2)
+    text = _WALM_SUFFIX_RE.sub("", text)
     text = _TIME_RE.sub("", text)
+    text = _artist_first(text)
     text = text.strip(" \t-")
     text = text.strip("\"'“”‘’")
     return _WS_RE.sub(" ", text).strip()[:MAX_QUERY_LENGTH]
+
+
+def _artist_first(text: str) -> str:
+    """Turn some stations' ``Song by Artist`` into ``Artist - Song``."""
+    if " - " in text:
+        return text
+    index = text.casefold().rfind(" by ")
+    if index <= 0:
+        return text
+    song = text[:index].strip()
+    artist = text[index + 4 :].strip()
+    if len(song) < 2 or len(artist) < 2:
+        return text
+    return f"{artist} - {song}"
 
 
 def upscale_artwork(url: str, size: int = 600) -> str:

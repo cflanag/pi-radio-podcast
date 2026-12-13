@@ -162,7 +162,10 @@ For radio, the player bar looks up the current song's cover art when the
 station sends an ICY title. Results are cached on the Pi, so each song is looked
 up once. If no cover is found, the station logo (or its initials) stays in
 place. WWOZ does not put song data in its stream, so the app reads WWOZ's public
-playlist feed instead. Set `PRP_ALBUM_ART=0` to disable lookups entirely.
+playlist feed instead. WALM stations append their name to the stream title, so
+the app cleans that up and reads WALM's own now-playing API for the exact album
+cover. Set `PRP_ALBUM_ART=0` to disable iTunes lookups (WALM and WWOZ metadata
+still work).
 
 You can also add a stream or RSS feed directly:
 
@@ -187,7 +190,7 @@ sudo systemctl restart pi-radio-web
 | `PRP_ALSA_CONTROL` | auto-detect | Mixer control name, e.g. `Digital` |
 | `PRP_SEED_STARTERS` | `1` | Seed the curated lists on first start |
 | `PRP_ALLOW_POWER` | `0` (`1` in the unit) | Enable shutdown/reboot endpoints |
-| `PRP_ALBUM_ART` | `1` | Look up radio album art on the iTunes Search API |
+| `PRP_ALBUM_ART` | `1` | Look up radio album art on the iTunes Search API (WALM's own artwork is always used) |
 | `PRP_RADIO_API` | built-in mirrors | Single radio-browser.info base URL |
 | `PRP_USER_AGENT` | project UA | User agent for directory/feed requests |
 | `PRP_DEBUG` | `0` | Debug logging and `/api/docs` |
@@ -215,8 +218,8 @@ tablet browser ──HTTP──> FastAPI (uvicorn)
 - The front end is plain HTML/CSS/JavaScript with no bundler. It loads no
   external scripts or styles, so the controls work on the LAN even when the
   internet radio directory is unreachable (favorites still play). Album covers
-  are the only optional external images, fetched from Apple's CDN when
-  available.
+  are the only optional external images, fetched from Apple's CDN or WALM's
+  site when available.
 
 ### API sketch
 
@@ -342,6 +345,7 @@ tests/          pytest suite (fake mpv, respx HTTP mocks)
 - Podcast search and radio album art: the
   [iTunes Search API](https://performance-partners.apple.com/search-api); feeds
   are parsed locally with [feedparser](https://feedparser.readthedocs.io/).
+- WALM now-playing and artwork: [walmradio.com](https://walmradio.com/).
 - Playback: [mpv](https://mpv.io/), driven over its JSON IPC interface.
 - Web: [FastAPI](https://fastapi.tiangolo.com/) and
   [uvicorn](https://www.uvicorn.org/).

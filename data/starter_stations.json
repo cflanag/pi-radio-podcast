@@ -9,6 +9,24 @@
     "homepage": "https://www.wwoz.org/"
   },
   {
+    "name": "WALM HD",
+    "url": "https://icecast.walmradio.com:8443/walm",
+    "country": "United States",
+    "tags": "christian,contemporary",
+    "codec": "MP3",
+    "bitrate": 320,
+    "homepage": "https://walmradio.com/"
+  },
+  {
+    "name": "WALM 2 HD",
+    "url": "https://icecast.walmradio.com:8443/walm2",
+    "country": "United States",
+    "tags": "christian,classical",
+    "codec": "MP3",
+    "bitrate": 320,
+    "homepage": "https://walmradio.com/"
+  },
+  {
     "name": "SomaFM Groove Salad",
     "url": "https://ice1.somafm.com/groovesalad-128-mp3",
     "country": "United States",
