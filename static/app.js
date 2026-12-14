@@ -554,6 +554,9 @@ function updateDetailFavorite() {
 }
 
 async function openPodcast(feedUrl) {
+  // The detail panel lives in the Podcasts view, so a card opened from
+  // Favorites needs to bring that tab forward first.
+  switchTab("podcasts");
   els.detail.hidden = false;
   els.podcastSearchBlock.hidden = true;
   state.detail = null;
